@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blank Website</title>
+<meta name="claude:search" content="A blank, empty website page with no content. A simple starting point for building a website.">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #e6e9ef;
+  --fg: #111111;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111111;
+    --fg: #f5f5f5;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111111;
+  --fg: #f5f5f5;
+}
+html, body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.search-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+.search-box {
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--fg);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  outline: none;
+}
+.med-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+  max-width: 28rem;
+}
+.med-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--fg);
+  opacity: 0.9;
+}
+.med-list strong {
+  display: block;
+}
+.med-list span {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+.note {
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.7;
+  padding: 0 1rem;
+}
+.empty {
+  text-align: center;
+  opacity: 0.7;
+  display: none;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1.5rem;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+.photo-card {
+  background: var(--bg);
+  border-radius: 28px;
+  padding: 1.25rem 1rem 1rem;
+  text-align: center;
+  box-shadow: 9px 9px 18px #c3c8cf, -9px -9px 18px #ffffff;
+}
+.photo-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.photo-card h3 {
+  margin: 0.6rem 0 0.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.photo-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.search-wrap {
+  animation: fadeUp 0.6s ease both;
+}
+.search-box {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.search-box:focus {
+  border-color: #5a6fd6;
+  box-shadow: 0 0 0 4px rgba(90, 111, 214, 0.25);
+}
+.photo-card {
+  animation: fadeUp 0.6s ease both;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.photo-card:nth-child(2) { animation-delay: 0.1s; }
+.photo-card:nth-child(3) { animation-delay: 0.2s; }
+.photo-card:nth-child(4) { animation-delay: 0.3s; }
+.photo-card:nth-child(5) { animation-delay: 0.4s; }
+.photo-card:nth-child(6) { animation-delay: 0.5s; }
+.photo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 12px 12px 24px #c3c8cf, -12px -12px 24px #ffffff;
+}
+.photo-card svg {
+  animation: floaty 4s ease-in-out infinite;
+}
+.photo-card:nth-child(2) svg { animation-delay: 0.5s; }
+.photo-card:nth-child(3) svg { animation-delay: 1s; }
+.photo-card:nth-child(4) svg { animation-delay: 1.5s; }
+.photo-card:nth-child(5) svg { animation-delay: 2s; }
+.photo-card:nth-child(6) svg { animation-delay: 2.5s; }
+.med-list li {
+  animation: fadeUp 0.4s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+.photo-card {
+  cursor: pointer;
+}
+.back {
+  display: block;
+  margin: 1.25rem auto 0;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 6px 6px 12px #c3c8cf, -6px -6px 12px #ffffff;
+}
+.res-title {
+  text-align: center;
+  font-size: 1.3rem;
+  margin: 1rem 1rem 0;
+}
+.med-list li {
+  cursor: pointer;
+}
+.detail-wrap {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+}
+.detail-wrap h2 {
+  margin: 0.8rem 0 0;
+  font-size: 1.4rem;
+}
+.dsub {
+  opacity: 0.75;
+  margin: 0.3rem 0 0;
+}
+.pics {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+.pic {
+  flex: 1;
+  max-width: 12rem;
+  background: var(--bg);
+  border-radius: 24px;
+  padding: 1rem;
+  box-shadow: 9px 9px 18px #c3c8cf, -9px -9px 18px #ffffff;
+}
+.pic svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.rows {
+  margin-top: 1.25rem;
+  text-align: left;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--fg);
+  font-size: 0.95rem;
+}
+.row span:first-child {
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+.row span:last-child {
+  text-align: right;
+}
+.ai-panel {
+  max-width: 28rem;
+  margin: 2rem auto 2.5rem;
+  padding: 1.25rem;
+  border-radius: 28px;
+  background: var(--bg);
+  box-shadow: 9px 9px 18px #c3c8cf, -9px -9px 18px #ffffff;
+}
+.ai-title {
+  margin: 0 0 0.3rem;
+  font-size: 1.3rem;
+}
+.ai-sub {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+.ai-row {
+  display: flex;
+  gap: 0.5rem;
+}
+.ai-row .search-box {
+  flex: 1;
+  width: auto;
+  max-width: none;
+  margin: 0;
+}
+.ai-panel .back {
+  margin: 0;
+}
+.ai-out {
+  margin-top: 1rem;
+  white-space: pre-wrap;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  min-height: 1rem;
+}
+.cam-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 3rem;
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: 6px 6px 12px #c3c8cf, -6px -6px 12px #ffffff;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+</style>
+</head>
+<body>
+<section id="home">
+<div class="search-wrap">
+  <input class="search-box" type="search" placeholder="Type a health problem, then press Search" enterkeyhint="search" aria-label="Search">
+</div>
+<div class="photo-grid">
+  <div class="photo-card">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a6b"/><stop offset="1" stop-color="#e2472f"/></linearGradient></defs><g transform="rotate(-35 60 60)"><rect x="14" y="46" width="46" height="28" rx="14" fill="url(#gCap)"/><rect x="60" y="46" width="46" height="28" rx="14" fill="#ffffff"/><rect x="60" y="46" width="14" height="28" fill="#ffffff"/></g></svg>
+    <h3>Capsules</h3>
+    <p>Pain relief and antibiotics</p>
+  </div>
+  <div class="photo-card">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gBot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c77a1e"/><stop offset=".5" stop-color="#f4a83a"/><stop offset="1" stop-color="#a95f12"/></linearGradient></defs><rect x="40" y="12" width="40" height="16" rx="4" fill="#9aa5b5"/><rect x="30" y="28" width="60" height="82" rx="12" fill="url(#gBot)"/><rect x="38" y="56" width="44" height="36" rx="4" fill="#ffffff"/><rect x="44" y="66" width="32" height="4" rx="2" fill="#9aa5b5"/><rect x="44" y="76" width="22" height="4" rx="2" fill="#9aa5b5"/></svg>
+    <h3>Pill bottle</h3>
+    <p>Heart and blood</p>
+  </div>
+  <div class="photo-card">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="gTab" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fd8ff"/></radialGradient></defs><circle cx="38" cy="44" r="22" fill="url(#gTab)" stroke="#7fb8e0" stroke-width="2"/><circle cx="82" cy="44" r="22" fill="url(#gTab)" stroke="#7fb8e0" stroke-width="2"/><circle cx="60" cy="88" r="22" fill="url(#gTab)" stroke="#7fb8e0" stroke-width="2"/></svg>
+    <h3>Tablets</h3>
+    <p>Mood and sleep</p>
+  </div>
+  <div class="photo-card">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gInh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ce0b0"/><stop offset="1" stop-color="#2f9e6b"/></linearGradient></defs><g transform="rotate(-20 60 60)"><rect x="36" y="18" width="34" height="84" rx="14" fill="url(#gInh)"/><rect x="26" y="78" width="30" height="22" rx="8" fill="#e8ecf2"/><rect x="34" y="34" width="18" height="10" rx="3" fill="#ffffff" opacity=".7"/></g></svg>
+    <h3>Inhaler</h3>
+    <p>Asthma relief</p>
+  </div>
+  <div class="photo-card">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gEye" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9c7ff"/><stop offset="1" stop-color="#5a6fd6"/></linearGradient></defs><rect x="48" y="14" width="24" height="18" rx="4" fill="#3b3f4a"/><rect x="42" y="30" width="36" height="78" rx="10" fill="url(#gEye)"/><rect x="50" y="56" width="20" height="28" rx="3" fill="#ffffff" opacity=".85"/></svg>
+    <h3>Eye drops</h3>
+    <p>Dry eyes and glaucoma</p>
+  </div>
+  <div class="photo-card">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gSyr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9eef5"/><stop offset="1" stop-color="#b7c2d1"/></linearGradient></defs><g transform="rotate(45 60 60)"><rect x="50" y="10" width="20" height="10" rx="3" fill="#7d8796"/><rect x="28" y="20" width="64" height="60" rx="8" fill="url(#gSyr)" stroke="#9aa5b5" stroke-width="2"/><rect x="36" y="34" width="48" height="32" rx="3" fill="#ff8f8f" opacity=".5"/><rect x="58" y="80" width="4" height="30" fill="#9aa5b5"/><rect x="56" y="108" width="8" height="6" fill="#7d8796"/></g></svg>
+    <h3>Syringe</h3>
+    <p>Diabetes and insulin</p>
+  </div>
+</div>
+</section>
+<section id="results" hidden>
+<button id="back" class="back">← Back</button>
+<h2 id="resTitle" class="res-title"></h2>
+<p class="note" id="note" style="display:none">For information only. Ask a doctor or pharmacist before taking any medicine.</p>
+<ul class="med-list" id="medList" style="display:none">
+  <li><strong>Acetaminophen (Paracetamol)</strong><span>Pain and fever</span></li>
+  <li><strong>Ibuprofen</strong><span>Pain, fever, inflammation</span></li>
+  <li><strong>Aspirin</strong><span>Pain, fever, blood thinning</span></li>
+  <li><strong>Naproxen</strong><span>Pain and inflammation</span></li>
+  <li><strong>Amoxicillin</strong><span>Antibiotic</span></li>
+  <li><strong>Azithromycin</strong><span>Antibiotic</span></li>
+  <li><strong>Ciprofloxacin</strong><span>Antibiotic</span></li>
+  <li><strong>Doxycycline</strong><span>Antibiotic</span></li>
+  <li><strong>Metformin</strong><span>Type 2 diabetes</span></li>
+  <li><strong>Lisinopril</strong><span>High blood pressure</span></li>
+  <li><strong>Losartan</strong><span>High blood pressure</span></li>
+  <li><strong>Amlodipine</strong><span>High blood pressure</span></li>
+  <li><strong>Metoprolol</strong><span>Blood pressure and heart</span></li>
+  <li><strong>Hydrochlorothiazide</strong><span>Water pill, blood pressure</span></li>
+  <li><strong>Furosemide</strong><span>Water pill, swelling</span></li>
+  <li><strong>Atorvastatin</strong><span>Cholesterol</span></li>
+  <li><strong>Simvastatin</strong><span>Cholesterol</span></li>
+  <li><strong>Warfarin</strong><span>Blood thinner</span></li>
+  <li><strong>Clopidogrel</strong><span>Blood thinner</span></li>
+  <li><strong>Omeprazole</strong><span>Heartburn and acid reflux</span></li>
+  <li><strong>Famotidine</strong><span>Heartburn and acid reflux</span></li>
+  <li><strong>Loratadine</strong><span>Allergies</span></li>
+  <li><strong>Cetirizine</strong><span>Allergies</span></li>
+  <li><strong>Diphenhydramine</strong><span>Allergies and sleep</span></li>
+  <li><strong>Montelukast</strong><span>Asthma and allergies</span></li>
+  <li><strong>Albuterol</strong><span>Asthma (inhaler)</span></li>
+  <li><strong>Prednisone</strong><span>Steroid, inflammation</span></li>
+  <li><strong>Levothyroxine</strong><span>Thyroid</span></li>
+  <li><strong>Sertraline</strong><span>Depression and anxiety</span></li>
+  <li><strong>Fluoxetine</strong><span>Depression and anxiety</span></li>
+  <li><strong>Escitalopram</strong><span>Depression and anxiety</span></li>
+  <li><strong>Gabapentin</strong><span>Nerve pain and seizures</span></li>
+  <li><strong>Tramadol</strong><span>Moderate to severe pain</span></li>
+  <li><strong>Cephalexin</strong><span>Antibiotic</span></li>
+  <li><strong>Clarithromycin</strong><span>Antibiotic</span></li>
+  <li><strong>Metronidazole</strong><span>Antibiotic, infections</span></li>
+  <li><strong>Nitrofurantoin</strong><span>Urinary tract infections</span></li>
+  <li><strong>Levofloxacin</strong><span>Antibiotic</span></li>
+  <li><strong>Penicillin V</strong><span>Antibiotic</span></li>
+  <li><strong>Fluconazole</strong><span>Fungal infections</span></li>
+  <li><strong>Acyclovir</strong><span>Herpes, cold sores</span></li>
+  <li><strong>Valacyclovir</strong><span>Herpes, shingles</span></li>
+  <li><strong>Oseltamivir</strong><span>Flu</span></li>
+  <li><strong>Ivermectin</strong><span>Parasites</span></li>
+  <li><strong>Albendazole</strong><span>Worm infections</span></li>
+  <li><strong>Artemether-lumefantrine</strong><span>Malaria</span></li>
+  <li><strong>Isoniazid</strong><span>Tuberculosis</span></li>
+  <li><strong>Hydroxychloroquine</strong><span>Malaria, lupus, arthritis</span></li>
+  <li><strong>Methotrexate</strong><span>Arthritis, cancer</span></li>
+  <li><strong>Valsartan</strong><span>High blood pressure</span></li>
+  <li><strong>Ramipril</strong><span>High blood pressure</span></li>
+  <li><strong>Carvedilol</strong><span>Heart failure, blood pressure</span></li>
+  <li><strong>Propranolol</strong><span>Blood pressure, tremor, anxiety</span></li>
+  <li><strong>Atenolol</strong><span>High blood pressure</span></li>
+  <li><strong>Spironolactone</strong><span>Water pill, heart failure</span></li>
+  <li><strong>Digoxin</strong><span>Heart rhythm</span></li>
+  <li><strong>Amiodarone</strong><span>Heart rhythm</span></li>
+  <li><strong>Apixaban</strong><span>Blood thinner</span></li>
+  <li><strong>Rivaroxaban</strong><span>Blood thinner</span></li>
+  <li><strong>Ezetimibe</strong><span>Cholesterol</span></li>
+  <li><strong>Rosuvastatin</strong><span>Cholesterol</span></li>
+  <li><strong>Glipizide</strong><span>Type 2 diabetes</span></li>
+  <li><strong>Glimepiride</strong><span>Type 2 diabetes</span></li>
+  <li><strong>Pioglitazone</strong><span>Type 2 diabetes</span></li>
+  <li><strong>Sitagliptin</strong><span>Type 2 diabetes</span></li>
+  <li><strong>Empagliflozin</strong><span>Diabetes, heart and kidney</span></li>
+  <li><strong>Pantoprazole</strong><span>Acid reflux</span></li>
+  <li><strong>Esomeprazole</strong><span>Acid reflux</span></li>
+  <li><strong>Ondansetron</strong><span>Nausea and vomiting</span></li>
+  <li><strong>Metoclopramide</strong><span>Nausea, stomach emptying</span></li>
+  <li><strong>Loperamide</strong><span>Diarrhea</span></li>
+  <li><strong>Bisacodyl</strong><span>Constipation</span></li>
+  <li><strong>Docusate</strong><span>Stool softener</span></li>
+  <li><strong>Dicyclomine</strong><span>Stomach cramps</span></li>
+  <li><strong>Sumatriptan</strong><span>Migraine</span></li>
+  <li><strong>Topiramate</strong><span>Seizures, migraine</span></li>
+  <li><strong>Levetiracetam</strong><span>Seizures</span></li>
+  <li><strong>Lamotrigine</strong><span>Seizures, bipolar</span></li>
+  <li><strong>Lithium</strong><span>Bipolar disorder</span></li>
+  <li><strong>Quetiapine</strong><span>Bipolar, schizophrenia</span></li>
+  <li><strong>Risperidone</strong><span>Schizophrenia</span></li>
+  <li><strong>Olanzapine</strong><span>Schizophrenia, bipolar</span></li>
+  <li><strong>Venlafaxine</strong><span>Depression</span></li>
+  <li><strong>Duloxetine</strong><span>Depression, nerve pain</span></li>
+  <li><strong>Bupropion</strong><span>Depression, quitting smoking</span></li>
+  <li><strong>Mirtazapine</strong><span>Depression, sleep</span></li>
+  <li><strong>Trazodone</strong><span>Depression, sleep</span></li>
+  <li><strong>Amitriptyline</strong><span>Depression, nerve pain</span></li>
+  <li><strong>Buspirone</strong><span>Anxiety</span></li>
+  <li><strong>Hydroxyzine</strong><span>Anxiety, itching</span></li>
+  <li><strong>Zolpidem</strong><span>Insomnia</span></li>
+  <li><strong>Methylphenidate</strong><span>ADHD</span></li>
+  <li><strong>Donepezil</strong><span>Memory loss (dementia)</span></li>
+  <li><strong>Carbidopa-levodopa</strong><span>Parkinson's disease</span></li>
+  <li><strong>Baclofen</strong><span>Muscle spasms</span></li>
+  <li><strong>Cyclobenzaprine</strong><span>Muscle spasms</span></li>
+  <li><strong>Meloxicam</strong><span>Arthritis</span></li>
+  <li><strong>Diclofenac</strong><span>Pain, arthritis</span></li>
+  <li><strong>Celecoxib</strong><span>Arthritis, pain</span></li>
+  <li><strong>Colchicine</strong><span>Gout</span></li>
+  <li><strong>Allopurinol</strong><span>Gout</span></li>
+  <li><strong>Alendronate</strong><span>Osteoporosis</span></li>
+  <li><strong>Tamsulosin</strong><span>Enlarged prostate</span></li>
+  <li><strong>Finasteride</strong><span>Prostate, hair loss</span></li>
+  <li><strong>Oxybutynin</strong><span>Bladder control</span></li>
+  <li><strong>Sildenafil</strong><span>Erectile dysfunction</span></li>
+  <li><strong>Tadalafil</strong><span>Erectile dysfunction</span></li>
+  <li><strong>Norethindrone</strong><span>Birth control, periods</span></li>
+  <li><strong>Promethazine</strong><span>Allergies, nausea</span></li>
+  <li><strong>Pseudoephedrine</strong><span>Nasal congestion</span></li>
+  <li><strong>Guaifenesin</strong><span>Cough and mucus</span></li>
+  <li><strong>Benzonatate</strong><span>Cough</span></li>
+  <li><strong>Fexofenadine</strong><span>Allergies</span></li>
+  <li><strong>Fluticasone</strong><span>Nasal spray, allergies, asthma</span></li>
+  <li><strong>Salmeterol</strong><span>Asthma</span></li>
+  <li><strong>Methylprednisolone</strong><span>Steroid, inflammation</span></li>
+  <li><strong>Dexamethasone</strong><span>Steroid, inflammation</span></li>
+  <li><strong>Clotrimazole</strong><span>Fungal skin infections</span></li>
+  <li><strong>Mupirocin</strong><span>Skin infections</span></li>
+  <li><strong>Ferrous sulfate</strong><span>Iron, anemia</span></li>
+  <li><strong>Folic acid</strong><span>Vitamin, pregnancy</span></li>
+  <li><strong>Vitamin B12 (Cyanocobalamin)</strong><span>Vitamin B12 deficiency</span></li>
+  <li><strong>Potassium chloride</strong><span>Potassium supplement</span></li>
+  <li><strong>Acetazolamide</strong><span>Glaucoma, altitude sickness</span></li>
+  <li><strong>Latanoprost</strong><span>Glaucoma eye drops</span></li>
+  <li><strong>Sucralfate</strong><span>Stomach ulcers</span></li>
+  <li><strong>Simethicone</strong><span>Gas and bloating</span></li>
+  <li><strong>Bismuth subsalicylate</strong><span>Diarrhea, upset stomach</span></li>
+  <li><strong>Nitroglycerin</strong><span>Chest pain</span></li>
+  <li><strong>Clonidine</strong><span>Blood pressure, ADHD</span></li>
+  <li><strong>Doxazosin</strong><span>Blood pressure, prostate</span></li>
+  <li><strong>Ticagrelor</strong><span>Blood thinner</span></li>
+  <li><strong>Insulin</strong><span>Diabetes (injection)</span></li>
+</ul>
+<p class="empty" id="emptyMsg">Try a health problem, like headache or fever.</p>
+</section>
+<script>
+  const input = document.querySelector('.search-box');
+  const items = document.querySelectorAll('#medList li');
+  const empty = document.getElementById('emptyMsg');
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    items.forEach(li => {
+      const match = li.textContent.toLowerCase().includes(q);
+      li.style.display = match ? '' : 'none';
+      if (match) shown++;
+    });
+    const list = document.getElementById('medList');
+    const note = document.getElementById('note');
+    const searching = q !== '';
+    list.style.display = searching ? '' : 'none';
+    note.style.display = searching ? '' : 'none';
+    empty.style.display = searching && shown === 0 ? 'block' : 'none';
+  });
+</script>
+<script>
+(function () { return;
+  const input = document.querySelector('.search-box');
+  const items = document.querySelectorAll('#medList li');
+  const list = document.getElementById('medList');
+  const note = document.getElementById('note');
+  const empty = document.getElementById('emptyMsg');
+  const noteDefault = note.textContent;
+  const cards = document.querySelectorAll('.photo-card');
+  const cats = [
+    { label: 'Pain and infections', keys: ['pain', 'antibiotic', 'infection', 'fever', 'inflammation', 'arthritis', 'gout'] },
+    { label: 'Heart and blood', keys: ['blood pressure', 'heart', 'blood thinner', 'cholesterol', 'water pill', 'chest pain', 'swelling'] },
+    { label: 'Mood and sleep', keys: ['depression', 'anxiety', 'bipolar', 'schizophrenia', 'insomnia', 'sleep', 'adhd', 'seizures', 'memory', 'parkinson', 'muscle'] },
+    { label: 'Breathing and allergies', keys: ['asthma', 'allerg', 'cough', 'congestion'] },
+    { label: 'Eyes and nose', keys: ['glaucoma', 'eye', 'nasal'] },
+    { label: 'Diabetes and insulin', keys: ['diabetes', 'insulin', 'thyroid', 'hormone', 'birth control'] }
+  ];
+  let active = null;
+
+  function apply() {
+    const q = input.value.trim().toLowerCase();
+    const searching = q !== '' || active !== null;
+    let shown = 0;
+    items.forEach(li => {
+      const t = li.textContent.toLowerCase();
+      const match = active ? active.keys.some(k => t.includes(k)) : t.includes(q);
+      li.style.display = match ? '' : 'none';
+      if (match) shown++;
+    });
+    list.style.display = searching ? '' : 'none';
+    note.style.display = searching ? '' : 'none';
+    note.textContent = active ? active.label + '. ' + noteDefault : noteDefault;
+    empty.style.display = searching && shown === 0 ? 'block' : 'none';
+  }
+
+  input.addEventListener('input', () => {
+    active = null;
+    apply();
+  });
+
+  cards.forEach((card, i) => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', () => {
+      active = active === cats[i] ? null : cats[i];
+      input.value = '';
+      apply();
+      if (active) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const home = document.getElementById('home');
+  const results = document.getElementById('results');
+  const input = document.querySelector('.search-box');
+  const items = document.querySelectorAll('#medList li');
+  const list = document.getElementById('medList');
+  const note = document.getElementById('note');
+  const empty = document.getElementById('emptyMsg');
+  const resTitle = document.getElementById('resTitle');
+  const back = document.getElementById('back');
+  const noteDefault = note.textContent;
+  const cards = document.querySelectorAll('.photo-card');
+  const cats = [
+    { slug: 'pain', label: 'Pain and infections', keys: ['pain', 'antibiotic', 'infection', 'fever', 'inflammation', 'arthritis', 'gout'] },
+    { slug: 'heart', label: 'Heart and blood', keys: ['blood pressure', 'heart', 'blood thinner', 'cholesterol', 'water pill', 'chest pain', 'swelling'] },
+    { slug: 'mood', label: 'Mood and sleep', keys: ['depression', 'anxiety', 'bipolar', 'schizophrenia', 'insomnia', 'sleep', 'adhd', 'seizures', 'memory', 'parkinson', 'muscle'] },
+    { slug: 'breathing', label: 'Breathing and allergies', keys: ['asthma', 'allerg', 'cough', 'congestion'] },
+    { slug: 'eyes', label: 'Eyes and nose', keys: ['glaucoma', 'eye', 'nasal'] },
+    { slug: 'diabetes', label: 'Diabetes and insulin', keys: ['diabetes', 'insulin', 'thyroid', 'hormone', 'birth control'] }
+  ];
+
+  function showResults(title, test) {
+    home.hidden = true;
+    results.hidden = false;
+    resTitle.textContent = title;
+    let shown = 0;
+    items.forEach(li => {
+      const match = test(li.textContent.toLowerCase());
+      li.style.display = match ? '' : 'none';
+      if (match) shown++;
+    });
+    list.style.display = '';
+    note.style.display = '';
+    note.textContent = noteDefault;
+    empty.style.display = shown === 0 ? 'block' : 'none';
+    window.scrollTo(0, 0);
+  }
+
+  function showHome() {
+    results.hidden = true;
+    home.hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  const CONDITIONS = {
+    'headache': ['pain', 'migraine'],
+    'migraine': ['migraine', 'pain'],
+    'fever': ['fever'],
+    'pain': ['pain'],
+    'toothache': ['pain'],
+    'back pain': ['pain', 'muscle', 'inflammation'],
+    'muscle pain': ['muscle', 'pain'],
+    'muscle spasm': ['muscle'],
+    'joint pain': ['arthritis', 'inflammation', 'pain'],
+    'arthritis': ['arthritis', 'inflammation'],
+    'gout': ['gout'],
+    'sore throat': ['pain', 'fever'],
+    'cold': ['congestion', 'cough', 'fever', 'allerg'],
+    'flu': ['flu', 'fever', 'pain'],
+    'cough': ['cough', 'mucus'],
+    'sinus': ['congestion'],
+    'congestion': ['congestion'],
+    'allergy': ['allerg', 'itching'],
+    'allergies': ['allerg', 'itching'],
+    'itching': ['itching', 'allerg'],
+    'rash': ['itching', 'fungal'],
+    'asthma': ['asthma', 'breathing'],
+    'wheezing': ['asthma'],
+    'breathing': ['breathing', 'asthma'],
+    'high blood pressure': ['blood pressure'],
+    'blood pressure': ['blood pressure'],
+    'cholesterol': ['cholesterol'],
+    'diabetes': ['diabetes', 'insulin'],
+    'heartburn': ['heartburn', 'reflux', 'acid'],
+    'acidity': ['heartburn', 'acid', 'reflux'],
+    'reflux': ['reflux', 'acid', 'heartburn'],
+    'nausea': ['nausea', 'vomiting'],
+    'vomiting': ['nausea', 'vomiting'],
+    'diarrhea': ['diarrhea'],
+    'constipation': ['constipation', 'stool'],
+    'stomach ache': ['stomach', 'cramps', 'gas'],
+    'stomach pain': ['stomach', 'cramps', 'ulcer'],
+    'bloating': ['gas'],
+    'ulcer': ['ulcer'],
+    'depression': ['depression'],
+    'anxiety': ['anxiety'],
+    'stress': ['anxiety'],
+    'insomnia': ['insomnia', 'sleep'],
+    'sleep': ['sleep', 'insomnia'],
+    'seizure': ['seizures'],
+    'epilepsy': ['seizures'],
+    'heart': ['heart'],
+    'chest pain': ['chest pain', 'heart'],
+    'blood clot': ['blood thinner'],
+    'glaucoma': ['glaucoma', 'eye'],
+    'eye pressure': ['glaucoma'],
+    'dry eyes': ['eye'],
+    'thyroid': ['thyroid'],
+    'birth control': ['birth control'],
+    'pregnancy': ['folic acid'],
+    'memory': ['memory'],
+    'dementia': ['memory'],
+    'parkinson': ['parkinson'],
+    'infection': ['antibiotic', 'infection'],
+    'bacterial infection': ['antibiotic'],
+    'urinary infection': ['urinary', 'antibiotic'],
+    'fungal': ['fungal'],
+    'fungus': ['fungal'],
+    'herpes': ['herpes', 'shingles'],
+    'cold sore': ['herpes'],
+    'shingles': ['shingles'],
+    'malaria': ['malaria'],
+    'worms': ['worm', 'parasite'],
+    'parasites': ['parasite', 'worm'],
+    'tuberculosis': ['tuberculosis'],
+    'adhd': ['adhd'],
+    'swelling': ['swelling', 'water pill'],
+    'water retention': ['water pill'],
+    'anemia': ['anemia', 'iron'],
+    'vitamin': ['vitamin'],
+    'potassium': ['potassium'],
+    'bladder': ['bladder'],
+    'prostate': ['prostate'],
+    'hair loss': ['hair loss'],
+    'erectile dysfunction': ['erectile']
+  };
+
+  function termsFor(q) {
+    const terms = [q];
+    if (CONDITIONS[q]) {
+      terms.push(...CONDITIONS[q]);
+    } else {
+      Object.keys(CONDITIONS).forEach(k => {
+        if (q.includes(k) || (q.length >= 4 && k.includes(q))) terms.push(...CONDITIONS[k]);
+      });
+    }
+    return terms;
+  }
+
+  function runSearch() {
+    const raw = input.value.trim();
+    const q = raw.toLowerCase();
+    const terms = termsFor(q);
+    showResults('Medicines for "' + raw + '"', t => terms.some(term => t.includes(term)));
+  }
+
+  let detail = null;
+  let backHash = '';
+
+  const FORMS = {
+    capsule: '<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-35 60 60)"><rect x="14" y="46" width="46" height="28" rx="14" fill="#ff9a6b"/><rect x="60" y="46" width="46" height="28" rx="14" fill="#ffffff"/><rect x="60" y="46" width="14" height="28" fill="#ffffff"/></g></svg>',
+    tablet: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="40" fill="#9fd8ff" stroke="#7fb8e0" stroke-width="2"/><line x1="40" y1="60" x2="80" y2="60" stroke="#7fb8e0" stroke-width="3"/></svg>',
+    inhaler: '<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-20 60 60)"><rect x="36" y="18" width="34" height="84" rx="14" fill="#5fc78f"/><rect x="26" y="78" width="30" height="22" rx="8" fill="#e8ecf2"/></g></svg>',
+    drops: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="48" y="14" width="24" height="18" rx="4" fill="#3b3f4a"/><rect x="42" y="30" width="36" height="78" rx="10" fill="#7d8ef0"/><rect x="50" y="56" width="20" height="28" rx="3" fill="#ffffff" opacity=".85"/></svg>',
+    syringe: '<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(45 60 60)"><rect x="50" y="10" width="20" height="10" rx="3" fill="#7d8796"/><rect x="28" y="20" width="64" height="60" rx="8" fill="#dfe6ef" stroke="#9aa5b5" stroke-width="2"/><rect x="36" y="34" width="48" height="32" rx="3" fill="#ff8f8f" opacity=".5"/><rect x="58" y="80" width="4" height="30" fill="#9aa5b5"/></g></svg>'
+  };
+  const FORM_LABELS = { capsule: 'Capsule', tablet: 'Tablet', inhaler: 'Inhaler', drops: 'Eye drops', syringe: 'Injection' };
+
+  function formFor(text) {
+    if (/inhal|asthma/.test(text)) return 'inhaler';
+    if (/drops|glaucoma/.test(text)) return 'drops';
+    if (/insulin|injection/.test(text)) return 'syringe';
+    if (/antibiotic/.test(text)) return 'capsule';
+    return 'tablet';
+  }
+
+  function packSVG(name) {
+    const short = name.length > 16 ? name.slice(0, 15) + '...' : name;
+    return '<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="20" width="76" height="84" rx="8" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/><rect x="22" y="20" width="76" height="22" rx="8" fill="#5a6fd6"/><text x="60" y="35" text-anchor="middle" font-size="10" fill="#ffffff" font-family="sans-serif">Rx</text><text x="60" y="68" text-anchor="middle" font-size="8" fill="#111111" font-family="sans-serif">' + short + '</text></svg>';
+  }
+
+  function ensureDetail() {
+    if (detail) return detail;
+    detail = document.createElement('section');
+    detail.id = 'detail';
+    detail.hidden = true;
+    detail.innerHTML = '<button id="dBack" class="back">← Back</button>' +
+      '<div class="detail-wrap">' +
+      '<div class="pics"><div class="pic" id="picForm"></div><div class="pic" id="picPack"></div></div>' +
+      '<h2 id="dName"></h2><p class="dsub" id="dUse"></p>' +
+      '<div class="rows" id="dRows"></div></div>';
+    document.body.appendChild(detail);
+    document.getElementById('dBack').addEventListener('click', () => {
+      location.hash = backHash;
+    });
+    return detail;
+  }
+
+  function showMedicine(idx) {
+    const d = ensureDetail();
+    const li = items[idx];
+    if (!li) return;
+    const name = li.querySelector('strong').textContent;
+    const use = li.querySelector('span').textContent;
+    const form = formFor((name + ' ' + use).toLowerCase());
+    home.hidden = true;
+    results.hidden = true;
+    d.hidden = false;
+    document.getElementById('dName').textContent = name;
+    document.getElementById('dUse').textContent = 'Used for: ' + use;
+    document.getElementById('picForm').innerHTML = FORMS[form];
+    document.getElementById('picPack').innerHTML = packSVG(name);
+    const rows = [
+      ['Form', FORM_LABELS[form]],
+      ['Price', 'Not listed. Prices vary by pharmacy and country, so check your local pharmacy.'],
+      ['Prescription', 'Ask your pharmacist whether this medicine needs a prescription.'],
+      ['Safety', "Read the leaflet inside the pack and follow your doctor's or pharmacist's instructions."]
+    ];
+    document.getElementById('dRows').innerHTML = rows
+      .map(r => '<div class="row"><span>' + r[0] + '</span><span>' + r[1] + '</span></div>')
+      .join('');
+    window.scrollTo(0, 0);
+  }
+
+  function route() {
+    const m = location.hash.match(/^#medicine-(\d+)$/);
+    if (m) { showMedicine(Number(m[1])); return; }
+    if (detail) detail.hidden = true;
+    const cat = cats.find(c => c.slug === location.hash.slice(1));
+    if (cat) {
+      showResults(cat.label, t => cat.keys.some(k => t.includes(k)));
+    } else if (input.value.trim() !== '') {
+      runSearch();
+    } else {
+      showHome();
+    }
+  }
+
+  input.addEventListener('input', () => {
+    if (input.value.trim() === '') { route(); }
+    });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); if (input.value.trim() !== '') runSearch(); }
+  });
+
+  cards.forEach((card, i) => {
+    card.addEventListener('click', () => {
+      input.value = '';
+      const slug = cats[i].slug;
+      if (location.hash === '#' + slug) { route(); } else { location.hash = slug; }
+    });
+  });
+
+  back.addEventListener('click', () => {
+    input.value = '';
+    if (location.hash) { location.hash = ''; } else { showHome(); }
+  });
+
+  items.forEach((li, i) => {
+    li.addEventListener('click', () => {
+      backHash = location.hash;
+      location.hash = 'medicine-' + i;
+    });
+  });
+
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+<section class="ai-panel" id="aiPanel">
+  <h2 class="ai-title">AI Suggest</h2>
+  <p class="ai-sub">Describe a health problem or ask about a medicine. This is general information, not medical advice.</p>
+  <div class="ai-row">
+    <input id="aiInput" class="search-box" type="text" placeholder="e.g. what helps with a sore throat?" enterkeyhint="send">
+    <label class="cam-btn" title="Take or upload a photo of a medicine">📷<input id="aiPhoto" type="file" accept="image/*" capture="environment" hidden></label>
+    <button id="aiBtn" class="back">Suggest</button>
+  </div>
+  <p id="aiPhotoStatus" class="ai-sub"></p>
+  <div id="aiOut" class="ai-out"></div>
+</section>
+<script>
+(async function () {
+  const panel = document.getElementById('aiPanel');
+  const input = document.getElementById('aiInput');
+  const btn = document.getElementById('aiBtn');
+  const out = document.getElementById('aiOut');
+  const sample = window.claude && window.claude.use ? await window.claude.use('sample') : null;
+  const photoInput = document.getElementById('aiPhoto');
+  const photoStatus = document.getElementById('aiPhotoStatus');
+  let photo = null;
+  let imagesOK = false;
+  try {
+    const limits = sample ? await sample.limits() : null;
+    imagesOK = !!(limits && limits.images);
+  } catch (e) {
+    imagesOK = false;
+  }
+  photoInput.addEventListener('change', () => {
+    photo = photoInput.files[0] || null;
+    photoStatus.textContent = photo ? 'Photo ready: ' + photo.name : '';
+  });
+  if (!sample) {
+    panel.hidden = true;
+    return;
+  }
+  async function suggest() {
+    const q = input.value.trim();
+    if (!q && !photo) return;
+    if (photo && !imagesOK) {
+      out.textContent = 'Photo suggestions are not available right now. Please type the medicine name instead.';
+      return;
+    }
+    out.textContent = 'Thinking...';
+    btn.disabled = true;
+    const prompt = (photo ? 'The user uploaded a photo of a medicine package or label. Identify the medicine name if it is visible and say what it is generally used for. If the photo is unclear or is not a medicine, say so instead of guessing. Do not read out or suggest any doses. ' : '') +
+      'You are a health information assistant on a medicine information website. ' +
+      'The user wrote: "' + q + '". ' +
+      'If this sounds like an emergency (chest pain, trouble breathing, severe bleeding, stroke signs, or thoughts of self-harm), tell them to call their local emergency number now. ' +
+      'Otherwise suggest up to 5 medicine types commonly used for this problem, one short line each, with the medicine name and what it is generally used for. ' +
+      'Do not give doses or instructions for taking medicines. Finish with one sentence reminding them to check with a doctor or pharmacist. ' +
+      'Write plain text, no markdown.';
+    try {
+      const res = await sample(prompt, {
+        modelTier: 'quick',
+        ...(photo && imagesOK ? { images: [photo] } : {}),
+        onText: ({ text }) => { out.textContent = text; }
+      });
+      out.textContent = res.text;
+    } catch (e) {
+      out.textContent = e && e.code === 'rate_limited'
+        ? 'Too many requests right now. Please try again in a moment.'
+        : 'AI suggestions are not available right now.';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+  btn.addEventListener('click', suggest);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); suggest(); }
+  });
+})();
+</script>
+</body>
+</html>
